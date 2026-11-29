@@ -62,10 +62,12 @@ LabLayout is one HTML file (`site/builder.html`) that lays out labs and tool cri
 
 - **Creating events**: give each event a name, a start, an end and notes. Events are saved with the room.
 - **Booking furniture**: pick an event, then click pieces on the plan to book or release them.
+- **Repeating events**: daily, weekly (on any days of the week), every 2 weeks or monthly, until a date. Clashes are checked against every occurrence, and the list shows the next one.
 - **Any date and time**: events run on any date, from any start time to any end time, including ones that span several days.
-- **Import a calendar**: **📥 Import calendar (.ics)** brings in events from Google Calendar, Outlook, Apple Calendar or any .ics file. Time zones and durations are read. Importing the same file again updates those events instead of duplicating them. For repeating events, only the first occurrence comes in, and its notes say so.
+- **Import a calendar**: **📥 Import calendar (.ics)** brings in events from Google Calendar, Outlook, Apple Calendar or any .ics file. Time zones and durations are read. Importing the same file again updates those events instead of duplicating them. Repeating events keep their pattern and skipped dates, and exported .ics files include the repeat.
 - **Event layouts**: each event can have its own furniture arrangement. In Events mode, drag unanchored pieces to set them up for that event. Anchored pieces can be booked with a click but never moved. The room's own layout doesn't change, and **Reset to room layout** puts the event back.
 - **Layout presets per room**: save an event's arrangement as a named preset (for example Class or Party). Other events in the same room can start from it with **Start from**, and changes made for one event don't alter the preset. Each room keeps its own presets, listed in the Events panel.
+- **Setup sheet**: **🖨 Setup sheet** prints the event's plan, a checklist of which pieces move where (from, to, and how far), and the booked furniture.
 - **Upcoming events on each piece**: in Edit layout, selecting a piece lists the upcoming events it's booked for, with a button to open each one in Events mode.
 - **Colours on the plan**:
   - Orange: booked for this event.
@@ -79,6 +81,8 @@ LabLayout is one HTML file (`site/builder.html`) that lays out labs and tool cri
 
 - **Tracking**: check items in and out, track consumables, keep a reorder list and an activity log.
 - **Movable storage**: any single item, such as a footlocker, tool chest, toolbox or camera bag, can be made a container with **🧰 Make container**. Containers hold items, and they can also go inside other containers. A container counts as an item itself. Checking it out takes everything inside with it, and returning it brings it back with its contents. The search and the checked-out list show where things are, for example "🧰 Camera bag in Workbench 1 › Worktop" or "🧰 Camera bag (checked out)".
+- **Find it on the map**: searching marks the drawer holding a match on the map, including items inside containers, and dims everything else.
+- **Labels**: **🏷 Labels** prints a label for each drawer, shelf and container. QR codes are optional; scanning one opens that spot in the tracker. They need the tracker hosted at a web address and an internet connection to make the codes.
 - **Layout changes keep inventory**: when the layout changes, drawers you keep keep their items, and items from deleted drawers move to *Unsorted*.
 - **Exporting**: export a standalone tracker HTML file for any room.
 - **Shared inventory** (optional): a Supabase connection lets several devices share one inventory.

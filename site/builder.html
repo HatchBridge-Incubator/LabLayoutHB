@@ -25,7 +25,7 @@ details{border:1px solid #e3e6e5;border-radius:8px;margin-bottom:6px}summary{pad
 #plan .vtx{fill:#fff;stroke:#2d6cdf;cursor:move}#plan .vtx:hover{fill:#2d6cdf}#plan .wl{cursor:text;pointer-events:all;text-decoration:underline dotted}#plan .wseg{cursor:copy}#plan .wdrag{cursor:move}#plan .zh{cursor:grab}.crumbs{display:inline-flex;gap:4px;align-items:center;color:#8a9;margin-right:6px}.crumb{background:none!important;border:none!important;color:#f26b1d!important;padding:4px 6px!important;font-weight:600}#bSnap.off{opacity:.6;text-decoration:line-through}.unitsw{display:inline-flex!important;gap:2px;padding:3px!important;border-radius:9px!important;background:#22262b!important}.unitsw span{padding:4px 9px;border-radius:6px;color:#aeb4ba;font-size:12.5px}.unitsw:not(.met) .uft,.unitsw.met .um{background:#f26b1d;color:#fff}.swatches{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.sw{width:24px;height:24px;padding:0!important;border-radius:6px!important;border:1px solid #0003!important;box-shadow:none!important;cursor:pointer}.sw.on{outline:2px solid #2d6cdf;outline-offset:2px}.swc{display:grid;place-items:center;background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);color:#fff;font-weight:700;font-size:13px;position:relative;text-shadow:0 0 2px #000}.swc input{position:absolute;inset:0;opacity:0;cursor:pointer}.swr{padding:2px 8px!important;font-size:12px!important}#bMeasure.on{background:#2d6cdf!important;color:#fff!important}#stage.zrect #plan{cursor:crosshair}#plan .u.locked{cursor:default}#plan .u.locked .b{stroke:#2d6cdf;stroke-width:.09}#plan .u.locked.sel .b{stroke:#2d6cdf;stroke-width:.12;stroke-dasharray:none}#bLock.on{background:#2d6cdf;color:#fff}#plan .wdrag:hover{stroke:rgba(45,108,223,.25)}#plan .mh{cursor:ew-resize}
 #evside{display:none}body.evm #editv>aside:first-child>*:not(#evside){display:none!important}body.evm #evside{display:block}body.evm #stage .tb{display:none}
 .evlist{display:flex;flex-direction:column;gap:6px}.evitem{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff!important;color:#222!important;border:1px solid #dde!important;border-radius:8px!important;padding:8px 10px!important;font-size:12px}.evitem span{color:#667}.evitem em{color:#c92a2a;font-style:normal;font-weight:600}.evitem.on{border-color:#f26b1d!important;box-shadow:0 0 0 2px #f26b1d33}
-.evnote{margin:0 0 12px;padding:8px 10px;border:1px solid #f26b1d55;border-radius:8px;background:#fff8f2}.evnote h2{margin-top:0}.evunits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.evunits li{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;padding:4px 6px;border-radius:6px;background:#f6f6f2}.evunits li.clash{background:#fff0f0}.evunits small{display:block;color:#c92a2a;font-size:11px}.evunits button{padding:2px 7px!important;flex:none}
+.evnote{margin:0 0 12px;padding:8px 10px;border:1px solid #f26b1d55;border-radius:8px;background:#fff8f2}.evnote h2{margin-top:0}.evdays button.on{background:#f26b1d!important;color:#fff!important;border-color:#f26b1d!important}.evunits{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}.evunits li{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px;padding:4px 6px;border-radius:6px;background:#f6f6f2}.evunits li.clash{background:#fff0f0}.evunits small{display:block;color:#c92a2a;font-size:11px}.evunits button{padding:2px 7px!important;flex:none}
 body.evm #plan .evu{cursor:pointer}body.evm #plan .evu:not(.evon){opacity:.55}body.evm #plan .evu:hover{opacity:1}
 #plan .evhl{fill:#f26b1d;fill-opacity:.28;stroke:#f26b1d;stroke-width:.08;pointer-events:none}#plan .evhl.c{fill:#e03131;stroke:#e03131;fill-opacity:.35}#plan .evhl.b{fill:none;stroke:#868e96;stroke-dasharray:.25 .2;stroke-width:.06}
 #plan .u.from>text{display:none}#plan .u.from:hover>text,#plan .u.from.sel>text,#plan .u.from.msel>text{display:inline}
@@ -190,7 +190,7 @@ button.alt{background:#444}.wrap{display:grid;grid-template-columns:240px 1fr;ga
 .deep{min-height:110px}.cab{min-height:100%}.stack{display:flex;flex-direction:column;gap:8px}
 .lbl span[contenteditable]{outline:none;cursor:text}.hint{font-size:12px;color:#666;margin:6px 0 0}
 #find{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px;font:inherit}
-#map .fp{cursor:pointer;stroke:#222;stroke-width:.06}#map .fp:hover,#map .fp.sel{stroke:#f26b1d;stroke-width:.15}#map .fp.hit{stroke:#f26b1d;stroke-width:.15;stroke-dasharray:.3 .15}
+#map .fp{cursor:pointer;stroke:#222;stroke-width:.06}#map .fp:hover,#map .fp.sel{stroke:#f26b1d;stroke-width:.15}#map .fp.hit{stroke:#f26b1d;stroke-width:.2;stroke-dasharray:.3 .15;animation:fpulse 1.2s ease-in-out infinite}@keyframes fpulse{50%{stroke-width:.32}}#map.finding .fp:not(.hit),#map.finding text{opacity:.35}#map.finding .fp.hit+text{opacity:1;font-weight:700}
 #map text{pointer-events:none;text-anchor:middle;dominant-baseline:middle}
 #info ul{margin:4px 0 0;padding-left:18px}#info b{color:#111}.unit.flash{outline:3px solid #f26b1d;border-radius:6px}
 .unit.hide{display:none}
@@ -265,7 +265,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 input:not([type=checkbox]):not([type=radio]):not([type=color]),select{border:1px solid var(--line2)!important;border-radius:8px!important}
 input:focus,select:focus{outline:0;border-color:var(--blue)!important;box-shadow:0 0 0 3px #2d6cdf22}
 .crumb{background:none;border:none;color:#e8590c;font-weight:600;cursor:pointer;padding:2px 4px}#map .zgo{cursor:pointer}#map path.zgo:hover{fill-opacity:.7}.kopen{padding:1px 7px!important;font-size:11px!important;margin-left:4px}.kview{padding:1px 7px;font-size:11px;margin-left:4px}</style></head><body>
-<header><h1 id="apptitle">Lab Storage Organizer</h1><span id="syncst"></span><button class="alt" id="seed">Test data</button><button class="alt" id="bCB" title="Colour-blind friendly colours">👁 Colour-blind</button><button class="alt" id="reset">Reset</button><button class="alt" id="bPeople">👥 People</button><button class="alt" id="bBackup">💾 Backup</button><button class="alt" id="bRestore">📂 Restore</button><button class="alt" id="bSync">☁ Sync</button><input type="file" id="restoref" accept=".json" hidden><datalist id="peoplelist"></datalist><button id="copy">Copy list</button></header>
+<header><h1 id="apptitle">Lab Storage Organizer</h1><span id="syncst"></span><button class="alt" id="seed">Test data</button><button class="alt" id="bCB" title="Colour-blind friendly colours">👁 Colour-blind</button><button class="alt" id="reset">Reset</button><button class="alt" id="bPeople">👥 People</button><button class="alt" id="bBackup">💾 Backup</button><button class="alt" id="bRestore">📂 Restore</button><button class="alt" id="bSync">☁ Sync</button><input type="file" id="restoref" accept=".json" hidden><datalist id="peoplelist"></datalist><button class="alt" id="bLabels" title="Print labels for drawers and containers (QR codes optional)">🏷 Labels</button><button id="copy">Copy list</button></header>
 <div id="modal" onclick="if(event.target===this)closeDrawer()"><div class="mcard"><button class="alt mclose" onclick="closeDrawer()">Close</button><div class="mbody"></div></div></div>
 <div id="toast"></div><div class="sbar"><div class="merow"><label>👤 <input id="me" placeholder="Your name (for logs)"></label><span class="legend"><i style="background:#2d6cdf"></i>Formlabs <i style="background:#f26b1d"></i>Prusa <i style="background:#d4a017"></i>Hakko <i style="background:#14a3a3"></i>Glowforge </span></div><input id="find" placeholder="🔍 Search everything — tools, equipment, drawers…"><div id="results"></div></div><nav id="tabs" style="padding:8px 14px"></nav>
 <main>
@@ -306,6 +306,7 @@ const kitCount=o=>kitItems(o).reduce((a,x)=>a+qOf(x),0);
 function kitById(id){for(const k in S.items){const x=S.items[k].find(i=>i.id===id);if(x)return[k,x]}const o=S.out.find(x=>x.kit===id);return o?['out',{id,t:o.t,kit:1}]:null}
 /* every kit reachable inside a kit (so a kit is never put inside itself) */
 function kitTree(o,seen=new Set()){seen.add(o.id);kitItems(o).forEach(x=>{if(x.kit&&!seen.has(x.id))kitTree(x,seen)});return seen}
+function deepItems(k,seen=new Set()){const a=S.items[k]||[];let out=a.slice();a.forEach(x=>{if(x.kit&&!seen.has(x.id)){seen.add(x.id);out=out.concat(deepItems(kitKey(x),seen))}});return out}
 function addTo(z,it){if(!S.items[z])S.items[z]=[];const ex=!it.kit&&S.items[z].find(x=>!x.kit&&x.t.toLowerCase()===it.t.toLowerCase()&&x!==it);if(ex){ex.q=qOf(ex)+qOf(it);return}S.items[z].push(it)}
 function newItem(v){const p=parseQ(v);const it={id:'t'+(S.n++),t:p.t,q:p.q,cat:guessCat(p.t),type:guessType(p.t)};if(it.type==='consumable'&&it.cat)it.level=100;return it}
 
@@ -528,6 +529,7 @@ function renderResults(q){const r=document.getElementById('results');if(!q){r.in
  Object.entries(S.slots).forEach(([sid,c])=>{if(c.item.t.toLowerCase().includes(q)){const sl=SLOTS.find(x=>x.id===sid);out.push({t:c.item.t+(c.item.level!=null?' ('+c.item.level+'%)':''),fi:FP.findIndex(f=>f.u.includes(sl.u)),where:'Loaded in '+sl.m})}});
  S.out.forEach(x=>{if(x.t.toLowerCase().includes(q)||x.who.toLowerCase().includes(q))out.push({t:(x.q>1?x.q+'× ':'')+x.t,where:'Checked out by '+x.who+' since '+new Date(x.at).toLocaleDateString()})});
  S.items.pool.forEach(x=>{if(x.t.toLowerCase().includes(q))out.push({t:(qOf(x)>1?qOf(x)+'× ':'')+x.t,where:'Unsorted'})});
+ Object.keys(S.items).filter(isKitKey).forEach(k=>S.items[k].forEach(x=>{if(x.t.toLowerCase().includes(q))out.push({t:(qOf(x)>1?qOf(x)+'× ':'')+x.t,z:k,where:whereName(k)})}));
  r.innerHTML=out.length?out.slice(0,30).map((o,i)=>`<div class="res" data-i="${i}"><b>${esc(o.t)}</b> <span>${esc(o.where)}</span></div>`).join(''):'<div class="res"><span>No matches</span></div>';
  r.querySelectorAll('.res[data-i]').forEach(el=>el.onclick=()=>{const o=out[+el.dataset.i];if(o.z){const uid=o.z.split('-')[0];const fi=FP.findIndex(f=>f.u.includes(uid));if(fi>-1)showFP(fi);openDrawer(o.z)}else if(o.fi>-1)showFP(o.fi)})}
 let openZ=null;
@@ -643,7 +645,7 @@ document.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){drag.g
   const arr=S.items[z.dataset.z];const ex=arr.find(x=>x.t.toLowerCase()===it.t.toLowerCase());if(ex&&ex!==it&&z.dataset.z!==k){ex.q=qOf(ex)+qOf(it)}else{let idx=before?arr.findIndex(x=>x.id===before.dataset.id):arr.length;arr.splice(idx<0?arr.length:idx,0,it)}save()}
  drag=null;render()});
 document.getElementById('addf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('newt').value.trim();if(!v)return;if(!needMe())return;const it=newItem(v);addTo('pool',it);log('add',it,qOf(it),{to:'Unsorted'});document.getElementById('newt').value='';save();render()};
-function applyFind(){const q=document.getElementById('find').value.trim().toLowerCase();renderResults(q);FP.forEach((f,i)=>{const hit=q&&f.u.some(uid=>LAYOUT.some(d=>d.id.startsWith(uid+'-')&&S.items[d.id].some(x=>x.t.toLowerCase().includes(q))));const r=document.querySelector(`#map .fp[data-i="${i}"]`);if(r)r.classList.toggle('hit',!!hit)});document.querySelectorAll('.tool').forEach(t=>{const m=q&&t.textContent.toLowerCase().includes(q);t.classList.toggle('hit',!!m);t.classList.toggle('dim',!!q&&!m)})}
+function applyFind(){const q=document.getElementById('find').value.trim().toLowerCase();renderResults(q);FP.forEach((f,i)=>{const hit=q&&f.u.some(uid=>LAYOUT.some(d=>d.id.startsWith(uid+'-')&&deepItems(d.id).some(x=>x.t.toLowerCase().includes(q))));const r=document.querySelector(`#map .fp[data-i="${i}"]`);if(r)r.classList.toggle('hit',!!hit)});{const mp=document.getElementById('map');if(mp)mp.classList.toggle('finding',!!q&&!!mp.querySelector('.fp.hit'))}document.querySelectorAll('.tool').forEach(t=>{const m=q&&t.textContent.toLowerCase().includes(q);t.classList.toggle('hit',!!m);t.classList.toggle('dim',!!q&&!m)})}
 document.getElementById('find').oninput=applyFind;document.getElementById('newbtn').onclick=newItemFlow;{const mi=document.getElementById('me');mi.value=me();mi.setAttribute('list','peoplelist');mi.oninput=()=>{setMe(mi.value);mi.classList.remove('need')};mi.onchange=()=>{if(me()){addPerson(me());save()}}}document.getElementById('logf').onchange=e=>{logF=e.target.value;renderLog()};document.getElementById('trayt').onclick=e=>{const t=document.getElementById('tray');t.classList.toggle('min');e.target.textContent=t.classList.contains('min')?'Show':'Hide';fitCards()};
 let sarm=false;document.getElementById('seed').onclick=e=>{if(!sarm){sarm=true;e.target.textContent='Replace all? Tap';setTimeout(()=>{sarm=false;e.target.textContent='Test data'},2500);return}sarm=false;e.target.textContent='Test data';seedTest()};
 let armed=false;document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset'},2500);return}S=fresh();save();build();armed=false;e.target.textContent='Reset'};
@@ -734,6 +736,26 @@ document.getElementById('bSync').onclick=()=>{const m=document.getElementById('m
  const off=b.querySelector('#syoff');if(off)off.onclick=()=>{try{localStorage.setItem(SYNC_KEY,JSON.stringify({off:true}))}catch(err){}syncStart();closeDrawer();toast('Disconnected — this device keeps its own copy')}};
 
 drawMap();build();buildTabs();syncStart();
+/* printable labels for drawers and containers; QR codes are optional and open that spot in this tracker */
+const QRLIB='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+function loadQR(){return window.qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=QRLIB;s.onload=ok;s.onerror=()=>no(Error('Could not load the QR code library (needs internet)'));document.head.appendChild(s)})}
+function labelSpots(){const L=LAYOUT.map(d=>({id:d.id,t:S.names[d.id],sub:d.unit||''}));for(const k in S.items)S.items[k].forEach(x=>{if(x.kit)L.push({id:kitKey(x),t:'🧰 '+x.t,sub:whereName(k)})});return L}
+function openLabels(){const m=document.getElementById('modal');const base=/^https?:/.test(location.protocol)?location.href.split('#')[0]:(localStorage.getItem('lablayout-qrbase')||'');
+ m.querySelector('.mbody').innerHTML=`<h3>🏷 Print labels</h3><p class="hint">One label per drawer, shelf and container, with its name and where it is.</p>
+ <label style="display:flex;gap:6px;align-items:center;margin:8px 0"><input type="checkbox" id="lbQr"> Add QR codes (scan to open that spot here)</label>
+ <div id="lbQrOpts" hidden><label class="hint">Link the QR codes open (where this tracker is hosted)<input id="lbBase" value="${esc(base)}" placeholder="https://…/tracker.html" style="width:100%;padding:7px;margin:4px 0 8px"></label></div>
+ <div class="acts"><button id="lbGo">Open printable labels</button><button class="alt" onclick="closeDrawer()">Cancel</button></div>`;m.classList.add('on');
+ const q=m.querySelector('#lbQr');q.onchange=()=>m.querySelector('#lbQrOpts').hidden=!q.checked;
+ m.querySelector('#lbGo').onclick=async()=>{const useQr=q.checked,b=m.querySelector('#lbBase').value.trim();if(useQr&&!/^https?:\/\//.test(b)){toast('Enter the web address where this tracker is hosted');return}
+  if(useQr){try{localStorage.setItem('lablayout-qrbase',b)}catch(e){}try{await loadQR()}catch(e){toast(e.message);return}}
+  const cells=labelSpots().map(s=>{let qr='';if(useQr){const g=qrcode(0,'M');g.addData(b+'#open='+encodeURIComponent(s.id));g.make();qr=g.createSvgTag({cellSize:3,margin:0,scalable:true})}
+   return `<div class="lb">${qr?`<div class="qr">${qr}</div>`:''}<div><b>${esc(s.t)}</b><span>${esc(s.sub)}</span></div></div>`}).join('');
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Labels</title><style>body{font:12px system-ui,sans-serif;margin:12mm}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.lb{display:flex;gap:3mm;align-items:center;border:1px dashed #999;border-radius:2mm;padding:3mm;break-inside:avoid;min-height:18mm}.lb b{display:block;font-size:14px}.lb span{color:#555}.qr{width:20mm;height:20mm;flex:none}.qr svg{width:100%;height:100%}button{float:right}@media print{button{display:none}}</style></head><body><button onclick="print()">Print</button><h3>${esc(CONFIG.title||'Labels')}</h3><div class="g">${cells}</div></body></html>`;
+  const w=window.open('','_blank');if(w){w.document.open();w.document.write(html);w.document.close()}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='labels.html';a.click()}closeDrawer()}}
+document.getElementById('bLabels').onclick=openLabels;
+/* a scanned label link (#open=<spot>) opens that drawer or container */
+function openFromHash(){const m=location.hash.match(/^#open=(.+)$/);if(!m)return;const id=decodeURIComponent(m[1]);if(S.items[id]||LAYOUT.some(d=>d.id===id)){openDrawer(id)}else toast('That label points to a spot that no longer exists')}
+openFromHash();addEventListener('hashchange',openFromHash);
 
 {const b=document.getElementById('bCB');if(window.parent!==window)b.style.display='none';const upd=()=>{b.textContent=cbOn()?'👁 Colour-blind: on':'👁 Colour-blind';};upd();if(cbOn())cbApply(true);b.onclick=()=>{try{localStorage.setItem('lablayout-cb',cbOn()?'0':'1')}catch(e){}cbApply(cbOn());upd();if(!cbOn())location.reload()}}
 <//script></body></html>
@@ -3009,10 +3031,27 @@ const EVS=()=>P.events||(P.events=[]);
 const evById=id=>EVS().find(v=>v.id===id);
 const canBook=u=>u&&!['zone','wall','door'].includes(u.kind);
 const evT=v=>[Date.parse(v.start)||0,Date.parse(v.end)||Date.parse(v.start)||0];
-const evOverlap=(a,b)=>{const[x0,x1]=evT(a),[y0,y1]=evT(b);return x0<y1&&y0<x1};
+/* repeating events: v.repeat={freq:'daily'|'weekly'|'monthly',interval,until,count,days:[0-6],except:['YYYY-MM-DD']} */
+const OCC=new Map(),ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+function evOcc(v){const s0=Date.parse(v.start);if(isNaN(s0))return[];const e0=Date.parse(v.end),dur=isNaN(e0)?0:Math.max(0,e0-s0);const R=v.repeat;
+ if(!R||!R.freq)return[[s0,s0+dur]];const key=v.start+'|'+v.end+'|'+JSON.stringify(R);if(OCC.has(key))return OCC.get(key);
+ const iv=Math.max(1,+R.interval||1),until=R.until?Date.parse(R.until+'T23:59:59'):s0+3*365*864e5,cap=Math.min(+R.count||400,400),ex=new Set(R.except||[]),out=[];
+ const st=new Date(s0),push=d=>{const t=d.getTime();if(t<s0||t>until||out.length>=cap)return;if(!ex.has(ymd(d)))out.push([t,t+dur]);else if(R.count)out.push(null)};
+ for(let i=0;i<2000&&out.length<cap;i++){if(R.freq==='daily'){const d=new Date(st);d.setDate(st.getDate()+i*iv);if(d.getTime()>until)break;push(d)}
+  else if(R.freq==='weekly'){const wk=new Date(st);wk.setDate(st.getDate()-st.getDay()+i*7*iv);if(wk.getTime()>until+7*864e5)break;const days=(R.days&&R.days.length?R.days:[st.getDay()]).slice().sort((a,b)=>a-b);days.forEach(dw=>{const d=new Date(wk);d.setDate(wk.getDate()+dw);d.setHours(st.getHours(),st.getMinutes(),st.getSeconds(),0);push(d)})}
+  else if(R.freq==='monthly'){const d=new Date(st);d.setDate(1);d.setMonth(st.getMonth()+i*iv);if(d.getTime()>until)break;const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();if(st.getDate()>last)continue;d.setDate(st.getDate());push(d)}
+  else break}
+ const res=out.filter(Boolean);OCC.set(key,res);return res}
+/* the next occurrence that hasn't ended yet (or the last one) */
+function evNext(v,now=Date.now()){const o=evOcc(v);return o.find(x=>x[1]>=now)||o[o.length-1]||[0,0]}
+const evOverlap=(a,b)=>{const A=evOcc(a),B=evOcc(b);let i=0,j=0;while(i<A.length&&j<B.length){if(A[i][0]<B[j][1]&&B[j][0]<A[i][1])return true;if(A[i][1]<=B[j][1])i++;else j++}return false};
+const repLabel=v=>{const R=v.repeat;if(!R||!R.freq)return'';const iv=+R.interval||1,D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ let t=R.freq==='daily'?(iv>1?`Every ${iv} days`:'Daily'):R.freq==='weekly'?(iv>1?`Every ${iv} weeks`:'Weekly')+(R.days&&R.days.length?' on '+R.days.map(d=>D[d]).join(', '):''):(iv>1?`Every ${iv} months`:'Monthly');
+ return t+(R.until?' until '+new Date(R.until+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):R.count?`, ${R.count} times`:'')}
 /* other events at the same time that use the same piece */
 const evClashes=(v,id)=>EVS().filter(o=>o!==v&&o.units.includes(id)&&evOverlap(o,v));
-function evWhen(v){const a=new Date(v.start),b=new Date(v.end);if(isNaN(a))return'No date set';
+function evWhen(v){let a=new Date(v.start),b=new Date(v.end);if(isNaN(a))return'No date set';if(v.repeat&&v.repeat.freq){const n=evNext(v);if(n[0]){a=new Date(n[0]);b=new Date(n[1])}}const rl=repLabel(v),base=evWhen0(a,b);return rl?(evOcc(v).some(x=>x[1]>=Date.now())?'Next: ':'Last: ')+base+' · '+rl:base}
+function evWhen0(a,b){
  const d=x=>x.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}),t=x=>x.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
  return isNaN(b)?d(a)+' '+t(a):a.toDateString()===b.toDateString()?`${d(a)} · ${t(a)}–${t(b)}`:`${d(a)} ${t(a)} – ${d(b)} ${t(b)}`}
 const pad2=n=>String(n).padStart(2,'0'),localDT=x=>`${x.getFullYear()}-${pad2(x.getMonth()+1)}-${pad2(x.getDate())}T${pad2(x.getHours())}:${pad2(x.getMinutes())}`;
@@ -3020,7 +3059,7 @@ function newEvent(){const a=new Date();a.setMinutes(0,0,0);a.setHours(a.getHours
  const v={id:'ev'+Math.random().toString(36).slice(2,8),name:'New event',start:localDT(a),end:localDT(b),notes:'',units:[]};evLeave();EVS().push(v);EVSEL=v.id;evApply(v);commit('Event added');renderEvents();draw()}
 let EVSHOW='upcoming';
 function renderEvents(){const L=$('evside'),R=$('props');if(!L||!R)return;const now=Date.now();
- let list=EVS().slice().sort((a,b)=>evT(a)[0]-evT(b)[0]);if(EVSHOW==='upcoming')list=list.filter(v=>evT(v)[1]>=now||!evT(v)[0]);
+ let list=EVS().slice().sort((a,b)=>evNext(a,now)[0]-evNext(b,now)[0]);if(EVSHOW==='upcoming')list=list.filter(v=>evNext(v,now)[1]>=now||!evNext(v,now)[0]);
  L.innerHTML=`<h2>Events</h2><button id="evNew" style="width:100%;margin-bottom:6px">＋ New event</button><button class="ghost" id="evIcsIn" style="width:100%;margin-bottom:8px" title="Bring in events from Google Calendar, Outlook, Apple Calendar or any .ics file">📥 Import calendar (.ics)</button><input type="file" id="evIcsFile" accept=".ics,text/calendar" hidden>
  <div class="row" style="margin-bottom:8px"><button class="ghost${EVSHOW==='upcoming'?' on':''}" data-evshow="upcoming">Upcoming</button><button class="ghost${EVSHOW==='all'?' on':''}" data-evshow="all">All</button></div>
  <div class="evlist">${list.map(v=>{const cl=v.units.some(id=>evClashes(v,id).length);return `<button class="evitem${v.id===EVSEL?' on':''}" data-ev="${v.id}"><b>${esc(v.name||'Event')}</b><span>${esc(evWhen(v))}</span><span>${v.units.length} piece${v.units.length===1?'':'s'}${cl?' · <em>clash</em>':''}</span></button>`}).join('')||'<p class="hint">No events yet. Make one, then click furniture on the plan to book it.</p>'}</div>
@@ -3039,6 +3078,9 @@ function renderEvents(){const L=$('evside'),R=$('props');if(!L||!R)return;const 
  <label class="f">Name<input id="evName" value="${esc(v.name)}"></label>
  <div class="row"><label class="f">Starts<input id="evStart" type="datetime-local" value="${esc(v.start)}"></label></div>
  <div class="row"><label class="f">Ends<input id="evEnd" type="datetime-local" value="${esc(v.end)}"></label></div>
+ <div class="row"><label class="f">Repeats<select id="evRep"><option value="">Never</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="weekly2">Every 2 weeks</option><option value="monthly">Monthly</option></select></label><label class="f">Until<input id="evUntil" type="date" value="${esc((v.repeat&&v.repeat.until)||'')}"${v.repeat&&v.repeat.freq?'':' disabled'}></label></div>
+ ${v.repeat&&v.repeat.freq==='weekly'?`<div class="row evdays" style="margin:-4px 0 10px;gap:3px">${['S','M','T','W','T','F','S'].map((l,i)=>`<button class="ghost${(v.repeat.days&&v.repeat.days.length?v.repeat.days:[new Date(v.start).getDay()]).includes(i)?' on':''}" data-wd="${i}" style="padding:4px 0!important;min-width:0">${l}</button>`).join('')}</div>`:''}
+ ${v.repeat&&v.repeat.freq?`<p class="hint" style="margin:-4px 0 10px">${esc(repLabel(v))} · ${evOcc(v).filter(x=>x[1]>=Date.now()).length} upcoming${v.repeat.except&&v.repeat.except.length?` · ${v.repeat.except.length} skipped`:''}</p>`:''}
  <label class="f">Notes<textarea id="evNotes" rows="3">${esc(v.notes||'')}</textarea></label>
  <h2>Layout for this event</h2>
  <label class="f">Start from<select id="evPre"><option value="">Room layout</option>${PRE().map(q=>`<option value="${q.id}"${v.preset===q.id?' selected':''}>${esc(q.name)}${v.preset===q.id&&!samePos(v.pos,q.pos)?' (edited)':''}</option>`).join('')}</select></label>
@@ -3046,12 +3088,16 @@ function renderEvents(){const L=$('evside'),R=$('props');if(!L||!R)return;const 
  <div class="row" style="margin:-2px 0 10px"><span class="hint" style="flex:1;align-self:center">${Object.keys(v.pos||{}).length} piece${Object.keys(v.pos||{}).length===1?'':'s'} moved</span><button class="ghost" id="evReset"${Object.keys(v.pos||{}).length?'':' disabled'}>↺ Reset to room layout</button></div>
  <div class="row" style="margin:-4px 0 10px"><input id="evPreName" placeholder="Preset name, e.g. Party" value="${esc((preById(v.preset)||{}).name||'')}" style="flex:1;min-width:0;padding:6px;border:1px solid #ccc;border-radius:6px;font:inherit;font-size:13px"><button class="ghost" id="evPreSave" style="flex:none" title="Save this arrangement so other events in this room can use it">💾 Save preset</button></div>
  <h2>Booked furniture (${v.units.length})</h2><ul class="evunits">${rows||'<li class="hint">Click pieces on the plan to book them.</li>'}</ul>
- <div class="row" style="margin-top:8px"><button class="ghost" id="evIcs" title="Add to Google Calendar, Outlook or Apple Calendar">📅 Download .ics</button><button class="ghost" id="evClear"${v.units.length?'':' disabled'}>Release all</button></div>
+ <div class="row" style="margin-top:8px"><button class="ghost" id="evSheet" title="A printable plan for the people setting up the room">🖨 Setup sheet</button><button class="ghost" id="evIcs" title="Add to Google Calendar, Outlook or Apple Calendar">📅 Download .ics</button><button class="ghost" id="evClear"${v.units.length?'':' disabled'}>Release all</button></div>
  <div class="row" style="margin-top:6px"><button class="ghost" id="evDup">⧉ Duplicate</button><button class="ghost danger" id="evDel">Delete event</button></div>`;
  const upd=(k,el,soft)=>{v[k]=el.value;commit('Event changed');if(!soft)renderEvents();else{const b=L.querySelector(`[data-ev="${v.id}"] b`);if(b)b.textContent=v.name||'Event'}draw()};
  R.querySelector('#evName').oninput=e=>{v.name=e.target.value;save();const b=L.querySelector(`[data-ev="${v.id}"] b`);if(b)b.textContent=v.name||'Event'};R.querySelector('#evName').onchange=()=>commit('');
  R.querySelector('#evStart').onchange=e=>{const d=Date.parse(v.end)-Date.parse(v.start);v.start=e.target.value;if(d>0&&!isNaN(Date.parse(v.start)))v.end=localDT(new Date(Date.parse(v.start)+d));commit('Event changed');renderEvents();draw()};
  R.querySelector('#evEnd').onchange=e=>{if(Date.parse(e.target.value)<=Date.parse(v.start)){toast('The event has to end after it starts');e.target.value=v.end;return}upd('end',e.target)};
+ {const rs=R.querySelector('#evRep'),R0=v.repeat||{};rs.value=R0.freq?(R0.freq==='weekly'&&+R0.interval===2?'weekly2':R0.freq):'';
+  rs.onchange=()=>{const x=rs.value;if(!x)delete v.repeat;else{const keep=v.repeat||{};v.repeat={...keep,freq:x==='weekly2'?'weekly':x,interval:x==='weekly2'?2:1};if(v.repeat.freq!=='weekly')delete v.repeat.days}commit('Repeat changed');renderEvents();draw()};
+  R.querySelector('#evUntil').onchange=e=>{if(!v.repeat)return;if(e.target.value)v.repeat.until=e.target.value;else delete v.repeat.until;delete v.repeat.count;commit('Repeat changed');renderEvents();draw()};
+  R.querySelectorAll('[data-wd]').forEach(b=>b.onclick=()=>{const d=+b.dataset.wd,cur=v.repeat.days&&v.repeat.days.length?v.repeat.days:[new Date(v.start).getDay()];const n=cur.includes(d)?cur.filter(x=>x!==d):cur.concat(d);if(!n.length)return;v.repeat.days=n.sort();commit('Repeat changed');renderEvents();draw()})}
  R.querySelector('#evNotes').oninput=e=>{v.notes=e.target.value;save()};R.querySelector('#evNotes').onchange=()=>commit('');
  R.querySelectorAll('[data-evrm]').forEach(b=>b.onclick=()=>{v.units=v.units.filter(i=>i!==b.dataset.evrm);commit('Released');renderEvents();draw()});
  R.querySelector('#evPre').onchange=e=>usePreset(v,e.target.value);
@@ -3061,6 +3107,7 @@ function renderEvents(){const L=$('evside'),R=$('props');if(!L||!R)return;const 
  R.querySelector('#evClear').onclick=()=>{v.units=[];commit('Released all');renderEvents();draw()};
  R.querySelector('#evDup').onclick=()=>{evSync();const c=JSON.parse(JSON.stringify(v));evLeave();c.id='ev'+Math.random().toString(36).slice(2,8);c.name=v.name+' (copy)';EVS().push(c);EVSEL=c.id;evApply(c);commit('Event duplicated');renderEvents();draw()};
  R.querySelector('#evDel').onclick=()=>{if(!confirmBtn(R.querySelector('#evDel')))return;evLeave();P.events=EVS().filter(o=>o!==v);EVSEL=null;commit('Event deleted');renderEvents();draw()};
+ R.querySelector('#evSheet').onclick=()=>evSetupSheet(v);
  R.querySelector('#evIcs').onclick=()=>download((v.name||'event').replace(/[^\w-]+/g,'_')+'.ics',evIcs(v),'text/calendar')}
 /* read VEVENTs from an .ics file; events already imported (same UID) are updated, not duplicated */
 function parseIcsDate(v,params){if(!v)return null;const m=v.match(/^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?$/);if(!m)return null;
@@ -3068,6 +3115,9 @@ function parseIcsDate(v,params){if(!v)return null;const m=v.match(/^(\d{4})(\d{2
  if(z)return{d:new Date(Date.UTC(+Y,+Mo-1,+D,+h,+mi,+(se||0)))};
  const tz=(params.match(/TZID=([^;:]+)/)||[])[1];if(tz){try{const guess=Date.UTC(+Y,+Mo-1,+D,+h,+mi,+(se||0));const f=new Intl.DateTimeFormat('en-US',{timeZone:tz,hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'}).formatToParts(new Date(guess));const g=k=>+f.find(x=>x.type===k).value;const asTz=Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'),g('second'));return{d:new Date(guess-(asTz-guess))}}catch(e){}}
  return{d:new Date(+Y,+Mo-1,+D,+h,+mi,+(se||0))}}
+function parseRRule(t,st){const P0=Object.fromEntries(t.split(';').map(x=>x.split('=')));const f={DAILY:'daily',WEEKLY:'weekly',MONTHLY:'monthly'}[P0.FREQ];if(!f)return null;
+ const R={freq:f,interval:+P0.INTERVAL||1};if(P0.COUNT)R.count=+P0.COUNT;if(P0.UNTIL){const u=parseIcsDate(P0.UNTIL,'');if(u)R.until=ymd(u.d)}
+ if(f==='weekly'&&P0.BYDAY){const D={SU:0,MO:1,TU:2,WE:3,TH:4,FR:5,SA:6};R.days=P0.BYDAY.split(',').map(x=>D[x.slice(-2)]).filter(x=>x!=null)}return R}
 function importIcs(text){const lines=text.replace(/\r\n[ \t]/g,'').replace(/\n[ \t]/g,'').split(/\r?\n/);const un=t=>t.replace(/\\n/gi,'\n').replace(/\\([,;\\])/g,'$1');
  let cur=null,added=0,updated=0;const out=[];
  lines.forEach(l=>{if(l==='BEGIN:VEVENT'){cur={};return}if(l==='END:VEVENT'){if(cur)out.push(cur);cur=null;return}if(!cur)return;const i=l.indexOf(':');if(i<0)return;const head=l.slice(0,i),val=l.slice(i+1),name=head.split(';')[0].toUpperCase();cur[name]={val,params:head}});
@@ -3075,12 +3125,29 @@ function importIcs(text){const lines=text.replace(/\r\n[ \t]/g,'').replace(/\n[ 
   if(!en){const du=o.DURATION&&o.DURATION.val.match(/P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/);const ms=du?(((+du[1]||0)*7+(+du[2]||0))*864e5+(+du[3]||0)*36e5+(+du[4]||0)*6e4):(st.allDay?864e5:36e5);en={d:new Date(st.d.getTime()+ms)}}
   const uid=o.UID?o.UID.val:'',ex=uid&&EVS().find(v=>v.icsUid===uid);
   const v=ex||{id:'ev'+Math.random().toString(36).slice(2,8),units:[]};
-  v.name=un(o.SUMMARY?o.SUMMARY.val:'Imported event');v.start=localDT(st.d);v.end=localDT(en.d);v.notes=un([o.LOCATION&&('Where: '+o.LOCATION.val),o.DESCRIPTION&&o.DESCRIPTION.val,o.RRULE&&('Repeats ('+o.RRULE.val+'). Only this occurrence was imported.')].filter(Boolean).join('\n'));if(uid)v.icsUid=uid;
+  v.name=un(o.SUMMARY?o.SUMMARY.val:'Imported event');v.start=localDT(st.d);v.end=localDT(en.d);v.notes=un([o.LOCATION&&('Where: '+o.LOCATION.val),o.DESCRIPTION&&o.DESCRIPTION.val,].filter(Boolean).join('\n'));if(uid)v.icsUid=uid;{const rr=o.RRULE&&parseRRule(o.RRULE.val,st);if(rr){if(o.EXDATE)rr.except=o.EXDATE.val.split(',').map(x=>{const q=parseIcsDate(x.trim(),o.EXDATE.params);return q?ymd(q.d):null}).filter(Boolean);v.repeat=rr}else delete v.repeat}
   if(ex)updated++;else{EVS().push(v);added++}});
  if(added||updated){EVSHOW='all';commit('');renderEvents();draw()}return{added,updated}}
+/* printable setup sheet: the event's layout, what moves where, and what's booked */
+function evSetupSheet(v){if(EVSEL!==v.id){evLeave();EVSEL=v.id;evApply(v)}select(null);if(typeof fit==='function')fit();draw();
+ const pl=svg.cloneNode(true);pl.removeAttribute('id');pl.querySelectorAll('.zh,.hnd,.mq,.dim,.sk').forEach(e=>e.remove());pl.setAttribute('style','width:100%;height:auto;max-height:62vh');
+ const nm=u=>esc(u?(u.name||u.kind):'(removed piece)'),f=n=>fmtLen(n);
+ const moves=Object.entries(v.pos||{}).map(([id,q])=>{const u=U(id),b=EVBASE&&EVBASE[id];if(!u||!b)return'';const dx=q[0]-b[0],dy=q[1]-b[1];
+  const dir=[Math.abs(dx)>1e-6?`${f(Math.abs(dx))} ${dx>0?'right':'left'}`:'',Math.abs(dy)>1e-6?`${f(Math.abs(dy))} ${dy>0?'down':'up'}`:''].filter(Boolean).join(', ');
+  return `<tr><td>☐</td><td>${nm(u)}</td><td>${f(b[0])}, ${f(b[1])}</td><td>${f(q[0])}, ${f(q[1])}</td><td>${dir}</td></tr>`}).join('');
+ const booked=v.units.map(id=>{const u=U(id),c=evClashes(v,id);return `<tr><td>☐</td><td>${nm(u)}</td><td>${u&&u.locked?'Anchored':''}</td><td>${c.length?'⚠ also booked for '+c.map(o=>esc(o.name)).join(', '):''}</td></tr>`}).join('');
+ const pre=preById(v.preset);
+ const html=`<!doctype html><html><head><meta charset="utf-8"><title>Setup: ${esc(v.name)}</title><style>body{font:13px system-ui,sans-serif;margin:24px;color:#222}h1{font-size:20px;margin:0}h2{font-size:14px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:#555}.m{color:#555;margin:4px 0 12px}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:5px 6px;text-align:left}th{font-size:11px;color:#666}svg{border:1px solid #ccc;border-radius:6px}.evhl{fill:#f26b1d;fill-opacity:.28;stroke:#f26b1d;stroke-width:.08}.evhl.c{fill:#e03131;stroke:#e03131}.notes{white-space:pre-wrap;background:#f6f6f2;padding:8px;border-radius:6px}@media print{button{display:none}body{margin:10mm}}</style></head><body>
+ <button onclick="print()" style="float:right;padding:6px 12px">Print</button><h1>${esc(v.name||'Event')}</h1><div class="m">${esc(P.title||'Room')} · ${esc(evWhen(v))}${pre?' · layout: '+esc(pre.name)+(samePos(v.pos,pre.pos)?'':' (edited)'):''}</div>
+ ${v.notes?`<div class="notes">${esc(v.notes)}</div>`:''}
+ <h2>Layout</h2>${pl.outerHTML}<p class="m">Orange = booked for this event.</p>
+ <h2>Move these pieces (${Object.keys(v.pos||{}).length})</h2>${moves?`<table><tr><th></th><th>Piece</th><th>From (x, y)</th><th>To (x, y)</th><th>Move</th></tr>${moves}</table>`:'<p class="m">Nothing moves; the room stays as it is.</p>'}
+ <h2>Booked furniture (${v.units.length})</h2>${booked?`<table><tr><th></th><th>Piece</th><th></th><th></th></tr>${booked}</table>`:'<p class="m">Nothing booked.</p>'}
+ <p class="m" style="margin-top:18px">Afterwards: put moved pieces back to their "From" positions.</p></body></html>`;
+ const w=window.open('','_blank');if(w){w.document.open();w.document.write(html);w.document.close()}else download((v.name||'event').replace(/[^\w-]+/g,'_')+'-setup.html',html,'text/html');return html}
 function evIcs(v){const f=x=>{const d=new Date(x);return isNaN(d)?'':d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'')},e=t=>String(t).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
  const items=v.units.map(id=>{const u=U(id);return u?(u.name||u.kind):''}).filter(Boolean);
- return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LabLayout//Events//EN','BEGIN:VEVENT','UID:'+(v.icsUid||v.id+'@lablayout'),'DTSTAMP:'+f(Date.now()),'DTSTART:'+f(v.start),'DTEND:'+f(v.end||v.start),'SUMMARY:'+e(v.name||'Event'),'LOCATION:'+e(P.title||''),'DESCRIPTION:'+e((v.notes?v.notes+'\n\n':'')+(items.length?'Booked: '+items.join(', '):'')),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LabLayout//Events//EN','BEGIN:VEVENT','UID:'+(v.icsUid||v.id+'@lablayout'),'DTSTAMP:'+f(Date.now()),'DTSTART:'+f(v.start),'DTEND:'+f(v.end||v.start),...(v.repeat&&v.repeat.freq?['RRULE:FREQ='+v.repeat.freq.toUpperCase()+(+v.repeat.interval>1?';INTERVAL='+v.repeat.interval:'')+(v.repeat.days&&v.repeat.days.length?';BYDAY='+v.repeat.days.map(d=>['SU','MO','TU','WE','TH','FR','SA'][d]).join(','):'')+(v.repeat.until?';UNTIL='+v.repeat.until.replace(/-/g,'')+'T235959Z':v.repeat.count?';COUNT='+v.repeat.count:'')]:[]),'SUMMARY:'+e(v.name||'Event'),'LOCATION:'+e(P.title||''),'DESCRIPTION:'+e((v.notes?v.notes+'\n\n':'')+(items.length?'Booked: '+items.join(', '):'')),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
 /* clicking a piece in event mode books or releases it for the chosen event */
 svg.addEventListener('pointerdown',e=>{if(MODE!=='event')return;const g=e.target.closest('.u'),u=g&&U(g.dataset.id),v=evById(EVSEL);
  /* in an event's layout, unanchored pieces can be dragged; a click without moving still books it */
@@ -3102,7 +3169,7 @@ function evOverlay(){if(MODE!=='event')return;const v=evById(EVSEL);
 {const r0=renderProps;renderProps=function(soft){if(MODE==='event'){if(!soft)renderEvents();return}const out=r0.apply(this,arguments);if(!soft)evPropsNote();return out}}
 /* layout view: a selected piece lists its upcoming events */
 function evPropsNote(){const u=selSet.size===1&&U(selId),el=$('props');if(!u||!canBook(u)||!el)return;const now=Date.now();
- const L=EVS().filter(v=>v.units.includes(u.id)&&(evT(v)[1]>=now||!evT(v)[0])).sort((a,b)=>evT(a)[0]-evT(b)[0]);
+ const L=EVS().filter(v=>v.units.includes(u.id)&&(evNext(v,now)[1]>=now||!evNext(v,now)[0])).sort((a,b)=>evNext(a,now)[0]-evNext(b,now)[0]);
  const d=document.createElement('div');d.className='evnote';d.innerHTML=`<h2>Upcoming events</h2>${L.length?`<ul class="evunits">${L.map(v=>`<li><span><b>${esc(v.name||'Event')}</b><small style="color:#667">${esc(evWhen(v))}${v.pos&&v.pos[u.id]?' · moved for this event':''}</small></span><button class="ghost" data-evgo="${v.id}" title="Open in Events">📅</button></li>`).join('')}</ul>`:'<p class="hint">Not booked for any upcoming event.</p>'}`;
  const at=el.querySelector('label.f');if(at)at.after(d);else el.appendChild(d);d.querySelectorAll('[data-evgo]').forEach(b=>b.onclick=()=>{EVSEL=b.dataset.evgo;setMode('event')})}
 

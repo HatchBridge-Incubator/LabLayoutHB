@@ -26,7 +26,7 @@ button.alt{background:#444}.wrap{display:grid;grid-template-columns:240px 1fr;ga
 .deep{min-height:110px}.cab{min-height:100%}.stack{display:flex;flex-direction:column;gap:8px}
 .lbl span[contenteditable]{outline:none;cursor:text}.hint{font-size:12px;color:#666;margin:6px 0 0}
 #find{width:100%;padding:7px;border:1px solid #ccc;border-radius:6px;margin-bottom:8px;font:inherit}
-#map .fp{cursor:pointer;stroke:#222;stroke-width:.06}#map .fp:hover,#map .fp.sel{stroke:#f26b1d;stroke-width:.15}#map .fp.hit{stroke:#f26b1d;stroke-width:.15;stroke-dasharray:.3 .15}
+#map .fp{cursor:pointer;stroke:#222;stroke-width:.06}#map .fp:hover,#map .fp.sel{stroke:#f26b1d;stroke-width:.15}#map .fp.hit{stroke:#f26b1d;stroke-width:.2;stroke-dasharray:.3 .15;animation:fpulse 1.2s ease-in-out infinite}@keyframes fpulse{50%{stroke-width:.32}}#map.finding .fp:not(.hit),#map.finding text{opacity:.35}#map.finding .fp.hit+text{opacity:1;font-weight:700}
 #map text{pointer-events:none;text-anchor:middle;dominant-baseline:middle}
 #info ul{margin:4px 0 0;padding-left:18px}#info b{color:#111}.unit.flash{outline:3px solid #f26b1d;border-radius:6px}
 .unit.hide{display:none}
@@ -101,7 +101,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 input:not([type=checkbox]):not([type=radio]):not([type=color]),select{border:1px solid var(--line2)!important;border-radius:8px!important}
 input:focus,select:focus{outline:0;border-color:var(--blue)!important;box-shadow:0 0 0 3px #2d6cdf22}
 .crumb{background:none;border:none;color:#e8590c;font-weight:600;cursor:pointer;padding:2px 4px}#map .zgo{cursor:pointer}#map path.zgo:hover{fill-opacity:.7}.kopen{padding:1px 7px!important;font-size:11px!important;margin-left:4px}.kview{padding:1px 7px;font-size:11px;margin-left:4px}</style></head><body>
-<header><h1 id="apptitle">Lab Storage Organizer</h1><span id="syncst"></span><button class="alt" id="seed">Test data</button><button class="alt" id="bCB" title="Colour-blind friendly colours">👁 Colour-blind</button><button class="alt" id="reset">Reset</button><button class="alt" id="bPeople">👥 People</button><button class="alt" id="bBackup">💾 Backup</button><button class="alt" id="bRestore">📂 Restore</button><button class="alt" id="bSync">☁ Sync</button><input type="file" id="restoref" accept=".json" hidden><datalist id="peoplelist"></datalist><button id="copy">Copy list</button></header>
+<header><h1 id="apptitle">Lab Storage Organizer</h1><span id="syncst"></span><button class="alt" id="seed">Test data</button><button class="alt" id="bCB" title="Colour-blind friendly colours">👁 Colour-blind</button><button class="alt" id="reset">Reset</button><button class="alt" id="bPeople">👥 People</button><button class="alt" id="bBackup">💾 Backup</button><button class="alt" id="bRestore">📂 Restore</button><button class="alt" id="bSync">☁ Sync</button><input type="file" id="restoref" accept=".json" hidden><datalist id="peoplelist"></datalist><button class="alt" id="bLabels" title="Print labels for drawers and containers (QR codes optional)">🏷 Labels</button><button id="copy">Copy list</button></header>
 <div id="modal" onclick="if(event.target===this)closeDrawer()"><div class="mcard"><button class="alt mclose" onclick="closeDrawer()">Close</button><div class="mbody"></div></div></div>
 <div id="toast"></div><div class="sbar"><div class="merow"><label>👤 <input id="me" placeholder="Your name (for logs)"></label><span class="legend"><i style="background:#2d6cdf"></i>Formlabs <i style="background:#f26b1d"></i>Prusa <i style="background:#d4a017"></i>Hakko <i style="background:#14a3a3"></i>Glowforge </span></div><input id="find" placeholder="🔍 Search everything — tools, equipment, drawers…"><div id="results"></div></div><nav id="tabs" style="padding:8px 14px"></nav>
 <main>
@@ -142,6 +142,7 @@ const kitCount=o=>kitItems(o).reduce((a,x)=>a+qOf(x),0);
 function kitById(id){for(const k in S.items){const x=S.items[k].find(i=>i.id===id);if(x)return[k,x]}const o=S.out.find(x=>x.kit===id);return o?['out',{id,t:o.t,kit:1}]:null}
 /* every kit reachable inside a kit (so a kit is never put inside itself) */
 function kitTree(o,seen=new Set()){seen.add(o.id);kitItems(o).forEach(x=>{if(x.kit&&!seen.has(x.id))kitTree(x,seen)});return seen}
+function deepItems(k,seen=new Set()){const a=S.items[k]||[];let out=a.slice();a.forEach(x=>{if(x.kit&&!seen.has(x.id)){seen.add(x.id);out=out.concat(deepItems(kitKey(x),seen))}});return out}
 function addTo(z,it){if(!S.items[z])S.items[z]=[];const ex=!it.kit&&S.items[z].find(x=>!x.kit&&x.t.toLowerCase()===it.t.toLowerCase()&&x!==it);if(ex){ex.q=qOf(ex)+qOf(it);return}S.items[z].push(it)}
 function newItem(v){const p=parseQ(v);const it={id:'t'+(S.n++),t:p.t,q:p.q,cat:guessCat(p.t),type:guessType(p.t)};if(it.type==='consumable'&&it.cat)it.level=100;return it}
 
@@ -364,6 +365,7 @@ function renderResults(q){const r=document.getElementById('results');if(!q){r.in
  Object.entries(S.slots).forEach(([sid,c])=>{if(c.item.t.toLowerCase().includes(q)){const sl=SLOTS.find(x=>x.id===sid);out.push({t:c.item.t+(c.item.level!=null?' ('+c.item.level+'%)':''),fi:FP.findIndex(f=>f.u.includes(sl.u)),where:'Loaded in '+sl.m})}});
  S.out.forEach(x=>{if(x.t.toLowerCase().includes(q)||x.who.toLowerCase().includes(q))out.push({t:(x.q>1?x.q+'× ':'')+x.t,where:'Checked out by '+x.who+' since '+new Date(x.at).toLocaleDateString()})});
  S.items.pool.forEach(x=>{if(x.t.toLowerCase().includes(q))out.push({t:(qOf(x)>1?qOf(x)+'× ':'')+x.t,where:'Unsorted'})});
+ Object.keys(S.items).filter(isKitKey).forEach(k=>S.items[k].forEach(x=>{if(x.t.toLowerCase().includes(q))out.push({t:(qOf(x)>1?qOf(x)+'× ':'')+x.t,z:k,where:whereName(k)})}));
  r.innerHTML=out.length?out.slice(0,30).map((o,i)=>`<div class="res" data-i="${i}"><b>${esc(o.t)}</b> <span>${esc(o.where)}</span></div>`).join(''):'<div class="res"><span>No matches</span></div>';
  r.querySelectorAll('.res[data-i]').forEach(el=>el.onclick=()=>{const o=out[+el.dataset.i];if(o.z){const uid=o.z.split('-')[0];const fi=FP.findIndex(f=>f.u.includes(uid));if(fi>-1)showFP(fi);openDrawer(o.z)}else if(o.fi>-1)showFP(o.fi)})}
 let openZ=null;
@@ -479,7 +481,7 @@ document.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved){drag.g
   const arr=S.items[z.dataset.z];const ex=arr.find(x=>x.t.toLowerCase()===it.t.toLowerCase());if(ex&&ex!==it&&z.dataset.z!==k){ex.q=qOf(ex)+qOf(it)}else{let idx=before?arr.findIndex(x=>x.id===before.dataset.id):arr.length;arr.splice(idx<0?arr.length:idx,0,it)}save()}
  drag=null;render()});
 document.getElementById('addf').onsubmit=e=>{e.preventDefault();const v=document.getElementById('newt').value.trim();if(!v)return;if(!needMe())return;const it=newItem(v);addTo('pool',it);log('add',it,qOf(it),{to:'Unsorted'});document.getElementById('newt').value='';save();render()};
-function applyFind(){const q=document.getElementById('find').value.trim().toLowerCase();renderResults(q);FP.forEach((f,i)=>{const hit=q&&f.u.some(uid=>LAYOUT.some(d=>d.id.startsWith(uid+'-')&&S.items[d.id].some(x=>x.t.toLowerCase().includes(q))));const r=document.querySelector(`#map .fp[data-i="${i}"]`);if(r)r.classList.toggle('hit',!!hit)});document.querySelectorAll('.tool').forEach(t=>{const m=q&&t.textContent.toLowerCase().includes(q);t.classList.toggle('hit',!!m);t.classList.toggle('dim',!!q&&!m)})}
+function applyFind(){const q=document.getElementById('find').value.trim().toLowerCase();renderResults(q);FP.forEach((f,i)=>{const hit=q&&f.u.some(uid=>LAYOUT.some(d=>d.id.startsWith(uid+'-')&&deepItems(d.id).some(x=>x.t.toLowerCase().includes(q))));const r=document.querySelector(`#map .fp[data-i="${i}"]`);if(r)r.classList.toggle('hit',!!hit)});{const mp=document.getElementById('map');if(mp)mp.classList.toggle('finding',!!q&&!!mp.querySelector('.fp.hit'))}document.querySelectorAll('.tool').forEach(t=>{const m=q&&t.textContent.toLowerCase().includes(q);t.classList.toggle('hit',!!m);t.classList.toggle('dim',!!q&&!m)})}
 document.getElementById('find').oninput=applyFind;document.getElementById('newbtn').onclick=newItemFlow;{const mi=document.getElementById('me');mi.value=me();mi.setAttribute('list','peoplelist');mi.oninput=()=>{setMe(mi.value);mi.classList.remove('need')};mi.onchange=()=>{if(me()){addPerson(me());save()}}}document.getElementById('logf').onchange=e=>{logF=e.target.value;renderLog()};document.getElementById('trayt').onclick=e=>{const t=document.getElementById('tray');t.classList.toggle('min');e.target.textContent=t.classList.contains('min')?'Show':'Hide';fitCards()};
 let sarm=false;document.getElementById('seed').onclick=e=>{if(!sarm){sarm=true;e.target.textContent='Replace all? Tap';setTimeout(()=>{sarm=false;e.target.textContent='Test data'},2500);return}sarm=false;e.target.textContent='Test data';seedTest()};
 let armed=false;document.getElementById('reset').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tap again to reset';setTimeout(()=>{armed=false;e.target.textContent='Reset'},2500);return}S=fresh();save();build();armed=false;e.target.textContent='Reset'};
@@ -570,6 +572,26 @@ document.getElementById('bSync').onclick=()=>{const m=document.getElementById('m
  const off=b.querySelector('#syoff');if(off)off.onclick=()=>{try{localStorage.setItem(SYNC_KEY,JSON.stringify({off:true}))}catch(err){}syncStart();closeDrawer();toast('Disconnected — this device keeps its own copy')}};
 
 drawMap();build();buildTabs();syncStart();
+/* printable labels for drawers and containers; QR codes are optional and open that spot in this tracker */
+const QRLIB='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';
+function loadQR(){return window.qrcode?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=QRLIB;s.onload=ok;s.onerror=()=>no(Error('Could not load the QR code library (needs internet)'));document.head.appendChild(s)})}
+function labelSpots(){const L=LAYOUT.map(d=>({id:d.id,t:S.names[d.id],sub:d.unit||''}));for(const k in S.items)S.items[k].forEach(x=>{if(x.kit)L.push({id:kitKey(x),t:'🧰 '+x.t,sub:whereName(k)})});return L}
+function openLabels(){const m=document.getElementById('modal');const base=/^https?:/.test(location.protocol)?location.href.split('#')[0]:(localStorage.getItem('lablayout-qrbase')||'');
+ m.querySelector('.mbody').innerHTML=`<h3>🏷 Print labels</h3><p class="hint">One label per drawer, shelf and container, with its name and where it is.</p>
+ <label style="display:flex;gap:6px;align-items:center;margin:8px 0"><input type="checkbox" id="lbQr"> Add QR codes (scan to open that spot here)</label>
+ <div id="lbQrOpts" hidden><label class="hint">Link the QR codes open (where this tracker is hosted)<input id="lbBase" value="${esc(base)}" placeholder="https://…/tracker.html" style="width:100%;padding:7px;margin:4px 0 8px"></label></div>
+ <div class="acts"><button id="lbGo">Open printable labels</button><button class="alt" onclick="closeDrawer()">Cancel</button></div>`;m.classList.add('on');
+ const q=m.querySelector('#lbQr');q.onchange=()=>m.querySelector('#lbQrOpts').hidden=!q.checked;
+ m.querySelector('#lbGo').onclick=async()=>{const useQr=q.checked,b=m.querySelector('#lbBase').value.trim();if(useQr&&!/^https?:\/\//.test(b)){toast('Enter the web address where this tracker is hosted');return}
+  if(useQr){try{localStorage.setItem('lablayout-qrbase',b)}catch(e){}try{await loadQR()}catch(e){toast(e.message);return}}
+  const cells=labelSpots().map(s=>{let qr='';if(useQr){const g=qrcode(0,'M');g.addData(b+'#open='+encodeURIComponent(s.id));g.make();qr=g.createSvgTag({cellSize:3,margin:0,scalable:true})}
+   return `<div class="lb">${qr?`<div class="qr">${qr}</div>`:''}<div><b>${esc(s.t)}</b><span>${esc(s.sub)}</span></div></div>`}).join('');
+  const html=`<!doctype html><html><head><meta charset="utf-8"><title>Labels</title><style>body{font:12px system-ui,sans-serif;margin:12mm}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.lb{display:flex;gap:3mm;align-items:center;border:1px dashed #999;border-radius:2mm;padding:3mm;break-inside:avoid;min-height:18mm}.lb b{display:block;font-size:14px}.lb span{color:#555}.qr{width:20mm;height:20mm;flex:none}.qr svg{width:100%;height:100%}button{float:right}@media print{button{display:none}}</style></head><body><button onclick="print()">Print</button><h3>${esc(CONFIG.title||'Labels')}</h3><div class="g">${cells}</div></body></html>`;
+  const w=window.open('','_blank');if(w){w.document.open();w.document.write(html);w.document.close()}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='labels.html';a.click()}closeDrawer()}}
+document.getElementById('bLabels').onclick=openLabels;
+/* a scanned label link (#open=<spot>) opens that drawer or container */
+function openFromHash(){const m=location.hash.match(/^#open=(.+)$/);if(!m)return;const id=decodeURIComponent(m[1]);if(S.items[id]||LAYOUT.some(d=>d.id===id)){openDrawer(id)}else toast('That label points to a spot that no longer exists')}
+openFromHash();addEventListener('hashchange',openFromHash);
 
 {const b=document.getElementById('bCB');if(window.parent!==window)b.style.display='none';const upd=()=>{b.textContent=cbOn()?'👁 Colour-blind: on':'👁 Colour-blind';};upd();if(cbOn())cbApply(true);b.onclick=()=>{try{localStorage.setItem('lablayout-cb',cbOn()?'0':'1')}catch(e){}cbApply(cbOn());upd();if(!cbOn())location.reload()}}
 </script></body></html>
