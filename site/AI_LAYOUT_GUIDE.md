@@ -58,6 +58,8 @@ Units: positions, footprints and room sizes are in **feet**. Furniture fronts an
 | `layout` | `{"preset", "n", "cols"}` to change a storage piece's drawer layout |
 | `on_top` | machine/fixture kinds placed on a bench or cabinet |
 | `finish`, `color`, `look` | appearance: maple, oak, black, cabinet, husky, … |
+| `door_type` | doors only: `swing` (default), `double`, `slide`, `open`, `rollup` (roll-up garage door) or `ramp` (fold-down ramp door) |
+| `opens_out` | doors only: `true` makes the door swing out of the room (a ramp folds down outside either way) |
 | `id` | optional stable id. Keep it when editing an exported spec so inventory stays attached |
 
 **Custom cells:** `type` is one of `drawer | deep | door | shelf | full`. Cells must fit inside `front` and must not overlap. Gaps are allowed.
@@ -106,6 +108,8 @@ Good practice, not enforced: keep items inside the room, leave about 3 ft of ais
 | `aid` | First aid kit + towels | 1.3 × 0.3 | fixture |
 | `trash` | Trash can | 1.25 × 1.25 | fixture |
 | `door` | Door | 3 × 0.4 | map only |
+| `rollup` | Roll-up door 10 ft | 10 × 0.4 | map only |
+| `ramp` | Fold-down ramp door 7 ft | 7 × 0.4 | map only |
 
 **Equipment library:** there are also 108 more machine and fixture kinds in [library/equipment.json](../library/equipment.json): 3D printers, paper printers, desk and computer gear, electronics bench instruments, shop tools, and lab equipment (e.g. `bambup1s`, `laserjet`, `monitor27`, `scope4ch`, `psu3`, `drillpress`, `centrifuge`). Use them as `kind` or in `on_top`.
 

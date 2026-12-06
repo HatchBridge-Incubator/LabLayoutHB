@@ -360,6 +360,12 @@ def main():
             check(b.evaluate("document.querySelectorAll('.u.door path').length===3"), "doors draw their swing arcs (1 single + 2 double)")
             b.evaluate("select(P.units[0].id)"); b.click("#bSwing"); b.click("#bHinge")
             check(b.evaluate("P.units[0].out===true&&P.units[0].hinge==='b'"), "swing direction and hinge side can be flipped")
+            sp = b.evaluate("""()=>{const q=specToProject({title:'G',room:{width:30,depth:20},items:[{kind:'door',name:'Garage',x:0,y:3,w:.4,d:10,door_type:'rollup'},{kind:'door',name:'Ramp',x:10,y:19.6,w:7,d:.4,door_type:'ramp'},{kind:'door',name:'Side',x:22,y:0,w:3,d:.4,opens_out:true}]});return q.units.filter(u=>u.kind==='door').map(u=>[u.dtype||'swing',!!u.out])}""")
+            check(sp == [["rollup", False], ["ramp", False], ["swing", True]], "specs can set door_type (rollup, ramp) and opens_out")
+            for ty in ["rollup", "ramp"]:
+                b.evaluate(f"P.units[0].dtype='{ty}';draw()")
+                check(b.evaluate("document.querySelectorAll('.u.door [stroke-dasharray]').length") >= 1, f"a {ty} door draws its dashed track or ramp")
+            b.evaluate("P.units[0].dtype='swing';draw()")
             b.click("#mUse"); b.wait_for_timeout(800)
             fr = b.frame_locator("#usef")
             check(fr.locator("#map path.swing").count() == 3, "Inventory map shows door swings too")

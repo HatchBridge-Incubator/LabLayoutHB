@@ -37,7 +37,7 @@ LabLayout is one HTML file (`site/builder.html`) that lays out labs and tool cri
 
 - **Doors only go in walls**, outer or interior, and fill the wall's thickness.
 - **Doors stay clear of corners.**
-- **Door types**: swing, double and sliding.
+- **Door types**: swing, double, sliding, open doorways, roll-up garage doors (a heavy line with a dashed overhead track inside) and fold-down ramp doors (a dashed outline of the lowered ramp outside, so you can see the clear space it needs). Specs can set `door_type` and `opens_out`.
 - **Shared doors**: a door between two rooms shows in both, on the same wall and facing the same way.
 
 ## Nested layouts
