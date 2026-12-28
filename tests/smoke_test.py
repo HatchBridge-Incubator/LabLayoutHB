@@ -141,7 +141,10 @@ def main():
             check(b.evaluate("[PROJ.rooms.length,P.units.length,PROJ.rooms[0].units.length]") == [2, 0, n0], "+ Room adds an empty second room")
             b.click("[data-room='0']")
             check(b.evaluate("P.units.length") == n0, "switching rooms brings the first room back")
+            b.evaluate("(()=>{const w=U('w2');addFromLib(allLib().flatMap(c=>c.items).find(i=>i.kind==='machine'&&i.eq.slots&&i.eq.slots.length&&!i.eq.slots[0].cat),w.x+w.w/2,w.y+w.d/2)})()")
             b.click("#mUse"); b.wait_for_timeout(600)
+            fl = b.frame_locator("#usef")
+            check(fl.locator(".slot").count() > 0 and fl.locator(".slot:not(:has(small))").count() == 0, "a library machine with uncategorised slots shows its slots in Inventory")
             check(b.frame_locator("#usef").locator(".unit").count() > 0 and b.evaluate("$('editv').style.display")=="none", "Inventory mode shows the tracker in the app")
             check(not b.frame_locator("#usef").locator("#bCB").is_visible(), "Inventory view has only one colour-blind button")
             b.click("#mEdit")
@@ -161,8 +164,42 @@ def main():
             b.evaluate("goRoom(1)"); b.click("#bRoomDel"); b.click("#bRoomDel")
             check(b.evaluate("PROJ.rooms.length") == 1, "room can be deleted")
             check(b.evaluate("(()=>{const r=JSON.parse(JSON.stringify(P));const n=importRooms({lablayout_room:1,room:r});const ok=PROJ.rooms.length===2&&P.units.length===r.units.length&&P.storeKey!==PROJ.rooms[0].storeKey;goRoom(1);PROJ.rooms.splice(1,1);PROJ.cur=0;P=PROJ.rooms[0];init();return n===1&&ok})()"), "room JSON import adds a room with its own inventory key")
+            other = b.evaluate("JSON.stringify({lablayout_room:1,room:{title:'Other',room:{poly:[[0,0],[5,0],[5,5],[0,5]]},units:[]}})")
+            b.once("dialog", lambda d: d.dismiss())
+            b.set_input_files("#file", files=[{"name": "o.room.json", "mimeType": "application/json", "buffer": other.encode()}]); b.wait_for_timeout(300)
+            check(b.evaluate("[PROJ.rooms.length,P.units.length]") == [1, n0], "Import layout JSON asks first, and Cancel keeps the open layout")
+            b.once("dialog", lambda d: d.accept())
             b.set_input_files("#file", files=[{"name": "r.room.json", "mimeType": "application/json", "buffer": b.evaluate("JSON.stringify({lablayout_room:1,room:P})").encode()}]); b.wait_for_timeout(300)
             check(b.evaluate("[PROJ.rooms.length,P.units.length]") == [1, n0], "Import layout JSON also opens a room JSON")
+            check(b.evaluate("(()=>{ridOf(P);$('bRoomDup').click();const ok=PROJ.rooms.length===2&&PROJ.rooms[1].rid!==PROJ.rooms[0].rid;goRoom(0);PROJ.rooms.splice(1,1);save();return ok})()"), "copying a room gives the copy its own room id")
+            check(b.evaluate("(()=>{ridOf(P);importRooms({lablayout_room:1,room:JSON.parse(JSON.stringify(P))});const ok=PROJ.rooms[1].rid!==PROJ.rooms[0].rid;goRoom(0);PROJ.rooms.splice(1,1);save();return ok})()"), "importing a room that is already open gives it its own room id")
+            print("unsafe imports")
+            evil = '"><img src=x onerror="window.PWN=1">'
+            msg = b.evaluate("""e=>{const r=JSON.parse(JSON.stringify(P));r.units[0].mapColor=e;try{importRooms({lablayout_room:1,room:r});return 'imported'}catch(x){return x.message}}""", evil)
+            b.wait_for_timeout(200)
+            check(msg.startswith("Unsafe value") and not b.evaluate("window.PWN"), "room import rejects markup hidden in a colour")
+            if msg == "imported":
+                b.evaluate("goRoom(0);PROJ.rooms.splice(1,1);save()")
+            r = b.evaluate("""e=>LabLayout.importSpec({lablayout:1,title:'Evil',room:{width:10,depth:10},items:[{kind:'custom',name:'c',x:0,y:0,footprint:[2,2],front:[20,20],cells:[{x:0,y:0,w:20,h:20}],color:e}]})""", evil)
+            b.wait_for_timeout(200)
+            check(not r["ok"] and not b.evaluate("window.PWN"), "AI spec import rejects markup hidden in a colour")
+            if r["ok"]:
+                b.keyboard.press("Control+z")
+            msg = b.evaluate("""()=>{try{addPack({name:'Evil',categories:[{name:'X',items:[{k:'a"b',n:'Thing',w:5,h:5,fp:[.5,.5]}]}]});return 'added'}catch(x){return x.message}}""")
+            check(msg.startswith("Unsafe value"), "library pack rejects a key that would break out of an attribute")
+            check(b.evaluate("""()=>{try{return addPack({name:'Spools',categories:[{name:'Y',items:[{k:'spoolrack',n:'Spool rack 12"',w:12,h:12,fp:[1,1],slots:['12" spool',"Bob's spool"]}]}]}).added===1}catch(x){return x.message}}"""), "library pack keeps quotes in names and plain-string slots")
+            rt = b.evaluate("""()=>{const r=JSON.parse(JSON.stringify(P,noMirror));r.title="Bob's lab";r.units[0].name='Bench 12"';r.units[0].owner="O'Brien Robotics";r.events=[{id:'evx',name:'Demo day',notes:'Join the meeting now<https://teams.microsoft.com/l/x>',units:[]}];
+              const w=[...P._warn||[],'Bench 12" overlaps Monitor 27"'];P._warn=w;const saved=JSON.parse(JSON.stringify({lablayout_room:1,room:{...r,_warn:w}},noMirror));
+              try{importRooms(saved)}catch(x){return x.message}const R=PROJ.rooms[PROJ.rooms.length-1],ok=R.title==="Bob's lab"&&R.units[0].owner==="O'Brien Robotics"&&!('_warn' in JSON.parse(JSON.stringify(P,noMirror)));goRoom(0);PROJ.rooms.pop();save();return ok}""")
+            check(rt is True, "rooms with quotes, apostrophes and meeting links in text round-trip " + ("" if rt is True else str(rt)))
+            title = b.evaluate("P.title")
+            spec = {"lablayout": 1, "title": "Link room", "room": {"width": 8, "depth": 8}, "items": [{"kind": "bench2", "x": 0, "y": 0}]}
+            b.evaluate("s=>{location.hash='layout='+btoa(unescape(encodeURIComponent(JSON.stringify(s))))}", spec)
+            b.once("dialog", lambda d: d.dismiss())
+            b.evaluate("hashImport()")
+            check(b.evaluate("P.title") == title and b.evaluate("location.hash") == "", "a #layout= link asks before replacing the room, and Cancel leaves it alone")
+            if b.evaluate("P.title") != title:
+                b.keyboard.press("Control+z")
             print("AI layout spec")
             before = b.evaluate("JSON.stringify(P.units)")
             rt = b.evaluate("(()=>{const s=LabLayout.exportSpec(),a=JSON.stringify(P.units.map(u=>[u.id,u.x,u.y,u.w,u.d,(u.grid||{cells:[]}).cells.map(c=>c.id+c.name)]));const r=LabLayout.importSpec(JSON.parse(JSON.stringify(s)));return [r.ok, a===JSON.stringify(P.units.map(u=>[u.id,u.x,u.y,u.w,u.d,(u.grid||{cells:[]}).cells.map(c=>c.id+c.name)]))]})()")
@@ -484,6 +521,13 @@ def main():
             t.set_input_files("#restoref", str(bk))
             t.click("#rsOk")
             check(t.evaluate("S.items['w3-d1'].some(x=>x.t==='Keep wrench')"), "restore brings data back")
+            evil = json.loads(bk.read_text()); evil["data"]["items"]["pool"] = [{"id": "tx", "t": "Bad", "q": 1, "level": '"><img src=x onerror="window.PWN=1">'}]
+            ebk = tmp / "evil-backup.json"; ebk.write_text(json.dumps(evil))
+            t.set_input_files("#restoref", str(ebk)); t.wait_for_timeout(300)
+            if t.locator("#rsOk").is_visible():
+                t.click("#rsOk")
+            t.wait_for_timeout(300)
+            check(not t.evaluate("window.PWN") and t.evaluate("S.items['w3-d1'].some(x=>x.t==='Keep wrench')"), "restore refuses a backup with markup in a number field")
 
             print("re-export keeps data")
             b.bring_to_front()
