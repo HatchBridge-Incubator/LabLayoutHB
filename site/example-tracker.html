@@ -155,6 +155,13 @@ function setMe(v){ME=v;try{localStorage.setItem('lablayout-me',v)}catch(e){}}
 function needMe(){if(me())return true;const i=document.getElementById('me');i.classList.add('need');i.focus();toast('Enter your name first (top of page)');return false}
 function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
 function log(action,item,qty,extra){S.log.unshift({at:Date.now(),who:me()||'?',action,t:item.t,cat:item.cat||'',q:qty||1,...(extra||{})});if(S.log.length>1000)S.log.length=1000}
+// a backup file or a synced row can hold anything. numbers and ids end up in html attributes, so check before adopting
+const ST_TEXT=new Set(['t','who','note','from','to','slot','unit','people','names']),ST_NUM=new Set(['q','level','at','n','min','minLvl','dmg','inside']);
+function checkState(o,key='',path='backup',d=0){if(d>40)throw Error(path+' is nested too deep');
+ if(Array.isArray(o)){o.forEach((v,i)=>checkState(v,key,path+'['+i+']',d+1));return}
+ if(o&&typeof o==='object'){Object.keys(o).forEach(k=>{if(/["'`<>\\]/.test(k))throw Error('Unsafe key in '+path);checkState(o[k],key==='names'?'names':k,path+'.'+k,d+1)});return}
+ if(ST_NUM.has(key)&&o!=null&&typeof o!=='number')throw Error('Not a number at '+path);
+ if(typeof o==='string'&&!ST_TEXT.has(key)&&/["'`<>\\]/.test(o))throw Error('Unsafe value at '+path+': '+o.slice(0,40))}
 function lvlBar(x){return x.level==null?'':`<span class="lvl" title="${x.level}% left"><i style="width:${x.level}%"></i></span><span class="lvt">${x.level}%</span>`}
 function catStyle(x){const c=CAT[x.cat];return c?`border-left:5px solid ${c.c}`:''}
 function slotName(id){const sl=SLOTS.find(x=>x.id===id);return sl.m+' › '+sl.l}
@@ -163,7 +170,7 @@ function loadSlot(o,k,slotId){if(!needMe())return;const sl=SLOTS.find(x=>x.id===
  const prev=S.slots[slotId];if(prev){addTo(S.items[prev.from]?prev.from:'pool',prev.item);log('unload',prev.item,1,{to:whereName(prev.from),slot:slotName(slotId)})}
  S.slots[slotId]={item:it,from:k,who:me(),at:Date.now()};log('load',it,1,{from:whereName(k),slot:slotName(slotId)});save();render()}
 function openSlot(id){const sl=SLOTS.find(x=>x.id===id),cur=S.slots[id],m=document.getElementById('modal'),b=m.querySelector('.mbody');openZ=null;
- if(!cur){b.innerHTML=`<h3>${esc(sl.m)} › ${esc(sl.l)}</h3><p class="hint">Empty. Open a drawer and tap <b>Load</b> on a ${CAT[sl.cat].l} item to put it here (one at a time).</p>`;m.classList.add('on');return}
+ if(!cur){b.innerHTML=`<h3>${esc(sl.m)} › ${esc(sl.l)}</h3><p class="hint">Empty. Open a drawer and tap <b>Load</b> on ${CAT[sl.cat]?'a '+CAT[sl.cat].l:'an uncategorised'} item to put it here (one at a time).</p>`;m.classList.add('on');return}
  const x=cur.item;b.innerHTML=`<h3>${esc(sl.m)} › ${esc(sl.l)}</h3><p><b class="cdot" style="background:${(CAT[x.cat]||{}).c||'#999'}"></b> <b>${esc(x.t)}</b><br><span class="hint">Loaded by ${esc(cur.who)} · ${new Date(cur.at).toLocaleString()}<br>Returns to: ${esc(whereName(cur.from))}</span></p>
  <label class="lv">Amount left: <b id="lvv">${x.level??100}%</b><input type="range" id="lvr" min="0" max="100" step="5" value="${x.level??100}"></label>
  <div class="acts"><button id="sUn">Unload (return)</button><button class="warn" id="sUsed">Used up</button><button class="bad" id="sDmg">Damaged</button></div>`;
@@ -174,7 +181,7 @@ function openSlot(id){const sl=SLOTS.find(x=>x.id===id),cur=S.slots[id],m=docume
  b.querySelector('#sDmg').onclick=()=>damageForm(b,x,1,(n,note,remove)=>{if(remove)delete S.slots[id];else x.dmg=(x.dmg||0)+n;log('damaged',x,n,{note,slot:slotName(id),removed:remove});save();render();openSlot(id)})}
 function damageForm(b,x,max,done){b.querySelector('.mvq')?.remove();b.insertAdjacentHTML('beforeend',`<form class="mvq" id="dmf"><b>Report damage: ${esc(x.t)}</b><br>Qty <input id="dmq" type="number" min="1" max="${max}" value="1"><input id="dmn" placeholder="What happened?" style="width:100%;margin:6px 0;padding:7px"><label><input type="checkbox" id="dmr" checked> Remove from stock</label><br><button class="bad">Report</button> <button type="button" class="alt" id="dmx">Cancel</button></form>`);
  b.querySelector('#dmx').onclick=()=>b.querySelector('#dmf').remove();b.querySelector('#dmf').onsubmit=e=>{e.preventDefault();if(!needMe())return;done(Math.min(max,Math.max(1,parseInt(b.querySelector('#dmq').value)||1)),b.querySelector('#dmn').value.trim(),b.querySelector('#dmr').checked)}}
-function renderSlots(){document.querySelectorAll('.slotin .slot').forEach(bt=>{const sl=SLOTS.find(x=>x.id===bt.dataset.s),c=S.slots[sl.id],col=CAT[sl.cat].c;bt.style.borderColor=col;bt.innerHTML=`<small style="color:${col}">${esc(sl.l)}</small><br>${c?`<b>${esc(c.item.t)}</b> ${lvlBar(c.item)}`:'<i>empty — tap</i>'}`;bt.onclick=ev=>{ev.stopPropagation();openSlot(sl.id)}})}
+function renderSlots(){document.querySelectorAll('.slotin .slot').forEach(bt=>{const sl=SLOTS.find(x=>x.id===bt.dataset.s),c=S.slots[sl.id],col=(CAT[sl.cat]||{}).c||'#999';bt.style.borderColor=col;bt.innerHTML=`<small style="color:${col}">${esc(sl.l)}</small><br>${c?`<b>${esc(c.item.t)}</b> ${lvlBar(c.item)}`:'<i>empty — tap</i>'}`;bt.onclick=ev=>{ev.stopPropagation();openSlot(sl.id)}})}
 const ACTC={'check out':'#2d6cdf',return:'#2e8b57',load:'#6a4cc2',unload:'#888','used up':'#c77700',damaged:'#c62828',level:'#14a3a3',add:'#2e8b57',edit:'#555',delete:'#000',move:'#8a6d3b'};
 let logF='';
 function renderLog(){const el=document.getElementById('loglist');if(!el)return;const L=S.log.filter(x=>!logF||x.action===logF);
@@ -527,7 +534,7 @@ document.getElementById('bBackup').onclick=()=>{const data=JSON.parse(JSON.strin
  downloadFile(CONFIG.id+'-backup-'+dateIn(0)+'.json',JSON.stringify({format:'lablayout-tracker-backup',v:1,room:CONFIG.id,title:CONFIG.title,exported:Date.now(),data},null,1),'application/json');toast('Backup downloaded')};
 document.getElementById('bRestore').onclick=()=>document.getElementById('restoref').click();
 document.getElementById('restoref').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;try{j=JSON.parse(await f.text())}catch(err){toast('Not a backup file');return}
- const data=j&&(j.format==='lablayout-tracker-backup'||j.format==='cribops-tracker-backup')?j.data:j;if(!data||!data.items){toast('Not a LabLayout backup');return}
+ const data=j&&(j.format==='lablayout-tracker-backup'||j.format==='cribops-tracker-backup')?j.data:j;if(!data||!data.items){toast('Not a LabLayout backup');return}try{checkState(data)}catch(err){toast('Can’t restore this backup: '+err.message);return}
  const m=document.getElementById('modal'),b=m.querySelector('.mbody');openZ=null;const cnt=Object.values(data.items).reduce((a,l)=>a+l.length,0);
  b.innerHTML=`<h3>Restore backup?</h3><p>${esc(f.name)}<br><span class="hint">${j.exported?'Saved '+new Date(j.exported).toLocaleString()+' · ':''}${cnt} items · ${(data.out||[]).length} checked out · ${(data.log||[]).length} log entries</span></p>${j.room&&j.room!==CONFIG.id?`<div class="mvq">This backup is from a different room (<b>${esc(j.title||j.room)}</b>). Items in drawers this room doesn't have will go to Unsorted.</div>`:''}<p class="hint">This replaces everything currently in this tracker${syncCfg()?' — and on every synced device':''}. Download a backup first if you're unsure.</p><div class="acts"><button class="bad" id="rsOk">Replace current data</button><button class="alt" onclick="closeDrawer()">Cancel</button></div>`;
  m.classList.add('on');b.querySelector('#rsOk').onclick=()=>{const rev=S._rev;S=data;S._rev=rev;normalize();syncDirty=true;save();build();buildTabs();closeDrawer();toast('Backup restored')}};
@@ -548,7 +555,7 @@ function payload(){const d=JSON.parse(JSON.stringify(S));delete d._rev;return d}
 function mergeInto(local,remote){const key=x=>x.at+'|'+x.who+'|'+x.action+'|'+x.t;const seen=new Set();
  local.log=[...local.log,...(remote.log||[])].filter(x=>{const k=key(x);if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>b.at-a.at).slice(0,1000);
  (remote.people||[]).forEach(p=>{if(!local.people.some(q=>q.toLowerCase()===p.toLowerCase()))local.people.push(p)});local.n=Math.max(local.n||0,remote.n||0)}
-function adopt(row){const keepOpen=openZ;S=row.data;S._rev=row.rev;normalize();try{localStorage.setItem(CONFIG.storageKey||('lablayout-'+CONFIG.id),JSON.stringify(S))}catch(e){}build();buildTabs();if(keepOpen&&S.items[keepOpen])openDrawer(keepOpen)}
+function adopt(row){try{checkState(row.data)}catch(e){toast('Ignored a synced copy: '+e.message);return}const keepOpen=openZ;S=row.data;S._rev=row.rev;normalize();try{localStorage.setItem(CONFIG.storageKey||('lablayout-'+CONFIG.id),JSON.stringify(S))}catch(e){}build();buildTabs();if(keepOpen&&S.items[keepOpen])openDrawer(keepOpen)}
 async function syncNow(){const c=syncCfg();if(!c||syncBusy)return;syncBusy=true;
  try{for(let tries=0;tries<3;tries++){
   const rows=await sreq(c,'GET',rq(c)+'&select=rev,data');const row=rows&&rows[0];
